@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHYA | Dress To Impress</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f7f3ef;
+  --dark:#1c1b1a;
+  --rose:#c07a8b;
+  --gold:#c9a24d;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  overflow-x:hidden;
+  perspective:1200px;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(247,243,239,0.75);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+nav h1{
+  font-family:'Playfair Display',serif;
+  letter-spacing:3px;
+  font-size:22px;
+}
+
+nav span{ color:var(--rose); }
+
+nav a{
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:2px;
+  color:var(--dark);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  gap:40px;
+}
+
+.hero-text{
+  max-width:520px;
+  animation:fadeSlide 1.4s ease;
+}
+
+.hero-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:58px;
+  line-height:1.1;
+}
+
+.hero-text h2 span{ color:var(--rose); }
+
+.hero-text p{
+  margin:22px 0 34px;
+  font-size:15px;
+  line-height:1.8;
+  opacity:0.85;
+}
+
+.btn{
+  padding:14px 38px;
+  background:var(--dark);
+  color:#fff;
+  text-decoration:none;
+  letter-spacing:2px;
+  font-size:12px;
+  transition:0.5s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.25);
+}
+
+/* LOGO CARD */
+.hero-card{
+  width:420px;
+  aspect-ratio:16/9;
+  background:#fff;
+  border-radius:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:float 6s ease-in-out infinite;
+  box-shadow:0 40px 80px rgba(0,0,0,0.25);
+  padding:30px;
+}
+
+.hero-card img{
+  width:100%;
+  object-fit:contain;
+}
+
+/* SECTION */
+section{
+  padding:110px 7%;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  text-align:center;
+  margin-bottom:60px;
+}
+
+/* COLLECTION */
+.collection{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.product{
+  background:#fff;
+  border-radius:26px;
+  padding:20px;
+  transition:0.6s;
+}
+
+.product:hover{
+  transform:translateY(-14px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.18);
+}
+
+.product img{
+  width:100%;
+  border-radius:20px;
+  margin-bottom:16px;
+}
+
+.product h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.product p{
+  font-size:13px;
+  opacity:0.7;
+  margin-bottom:14px;
+}
+
+/* PRODUCT ACTIONS */
+.actions{
+  display:flex;
+  gap:10px;
+}
+
+.actions button{
+  flex:1;
+  padding:10px;
+  font-size:11px;
+  letter-spacing:1px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+/* Buy Now */
+.buy{
+  background:var(--dark);
+  color:#fff;
+  border:none;
+}
+
+.buy:hover{
+  background:#000;
+}
+
+/* Add to Cart */
+.cart{
+  background:transparent;
+  border:1px solid var(--dark);
+  color:var(--dark);
+}
+
+.cart:hover{
+  background:var(--dark);
+  color:#fff;
+}
+
+/* BANNER */
+.banner{
+  background:linear-gradient(120deg,var(--rose),var(--gold));
+  padding:90px 7%;
+  border-radius:30px;
+  color:#fff;
+  text-align:center;
+  transform:rotateX(6deg);
+}
+
+.banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-bottom:14px;
+}
+
+.banner p{
+  font-size:14px;
+  opacity:0.9;
+}
+
+/* FOOTER */
+footer{
+  padding:40px;
+  text-align:center;
+  font-size:12px;
+  opacity:0.6;
+}
+
+/* ANIMATIONS */
+@keyframes fadeSlide{
+  from{opacity:0; transform:translateX(-40px);}
+  to{opacity:1; transform:translateX(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding-top:120px;
+  }
+  .hero-text h2{font-size:44px;}
+  .hero-card{ width:90%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>ADHYA <span>Dress To Impress</span></h1>
+  <a href="#collection">SHOP</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <h2>Elegance That <span>Speaks</span></h2>
+    <p>
+      Curated traditional wear for women who carry grace,
+      power, and timeless beauty.
+    </p>
+    <a href="#collection" class="btn">EXPLORE COLLECTION</a>
+  </div>
+
+  <div class="hero-card">
+    <img src="adhyaa.png" alt="ADHYA Logo">
+  </div>
+</div>
+
+<section id="collection">
+  <h2 class="section-title">Our Collection</h2>
+
+  <div class="collection">
+    <div class="product">
+      <img src="adhya1.png">
+      <h3>Designer Kurti</h3>
+      <p>Luxury drapes with modern elegance</p>
+      <div class="actions">
+        <button class="buy">BUY NOW</button>
+        <button class="cart">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="adhya3.png">
+      <h3>Lehenga Sets</h3>
+      <p>Crafted for grand celebrations</p>
+      <div class="actions">
+        <button class="buy">BUY NOW</button>
+        <button class="cart">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="adhya2.png">
+      <h3>Anarkali Suits</h3>
+      <p>Graceful silhouettes & fine detailing</p>
+      <div class="actions">
+        <button class="buy">BUY NOW</button>
+        <button class="cart">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <h2>Tradition. Fashion. Power.</h2>
+  <p>ADHYA is not just clothing — it’s an identity.</p>
+</section>
+
+<footer>
+  © 2025 ADHYA — Dress To Impress
+</footer>
+
+</body>
+</html>
